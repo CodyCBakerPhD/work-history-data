@@ -37,7 +37,7 @@ jobs:
       # branch. Refreshing the dates already on the board is the step below rather than part of
       # this one.
       - name: Run work history update
-        uses: CodyCBakerPhD/historia-action@v6
+        uses: CodyCBakerPhD/historia-action@v7
         with:
           username: ${{ env.USERNAME }}
           project-url: https://github.com/${{ env.REPO_OWNER_TYPE }}/${{ env.REPO_OWNER }}/projects/${{ env.PROJECT_NUMBER }}
@@ -49,20 +49,21 @@ jobs:
       # could have changed. Without it the pass walks all 3855 items at two GraphQL mutations each
       # and spends the hourly budget before finishing.
       - name: Refresh personal project dates
-        uses: CodyCBakerPhD/historia-action/project-update-dates@v6
+        uses: CodyCBakerPhD/historia-action/project-update-dates@v7
         with:
           url: https://github.com/${{ env.REPO_OWNER_TYPE }}/${{ env.REPO_OWNER }}/projects/${{ env.PROJECT_NUMBER }}
           recency: ${{ inputs.recency || '2' }}
           token: ${{ secrets.GH_PAT }}
 
-      # The `project-populate` action does not expose `--status`, so use the same image the actions
-      # pin directly to keep the custom `Incoming` status for the CON project.
+      # New items on the CON project start in the custom `Incoming` status, rather than the one
+      # derived from their type and state.
       - name: Push to CON project
-        uses: docker://ghcr.io/codycbakerphd/historia:0.15.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_PAT }}
+        uses: CodyCBakerPhD/historia-action/project-populate@v7
         with:
-          args: project populate --directory ./history --url https://github.com/orgs/con/projects/6 --status Incoming --yes
+          directory: ./history
+          url: https://github.com/orgs/con/projects/6
+          status: Incoming
+          token: ${{ secrets.GH_PAT }}
 
   NotifyOnFailure:
     runs-on: ubuntu-latest
