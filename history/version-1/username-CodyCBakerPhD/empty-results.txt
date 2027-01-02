@@ -26,7 +26,11 @@
 2026-12-31 prs_review_requested
 2027-01-01 issues_assigned
 2027-01-01 issues_opened
-2027-01-01 prs_assigned
-2027-01-01 prs_opened
 2027-01-01 prs_review_requested
 2027-01-01 prs_reviewed
+2027-01-02 issues_assigned
+2027-01-02 issues_opened
+2027-01-02 prs_assigned
+2027-01-02 prs_opened
+2027-01-02 prs_review_requested
+2027-01-02 prs_reviewed
